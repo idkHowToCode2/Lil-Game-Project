@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://5t4nn8d7ajtt"]
+
+[ext_resource type="Texture2D" uid="uid://ciu8cd2vntycd" path="res://Sprites/Tiles/Stone.png" id="1_tlcug"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4dpyx"]
+texture = ExtResource("1_tlcug")
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_2m6ep"]
+physics_layer_0/collision_layer = 2
+sources/0 = SubResource("TileSetAtlasSource_4dpyx")
+
+[node name="Level_1" type="Node2D" unique_id=1141697890]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1900674697]
+
+[node name="TileMap" type="TileMap" parent="." unique_id=271198816]
+tile_set = SubResource("TileSet_2m6ep")
+format = 2

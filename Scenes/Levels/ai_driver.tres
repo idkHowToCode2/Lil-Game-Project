@@ -1,0 +1,22 @@
+[gd_resource type="BehaviorTree" format=3 uid="uid://dvy1rqy80spe4"]
+
+[ext_resource type="Script" uid="uid://bby18kekq7xt6" path="res://ai/tasks/targetting/get_node_by_name.gd" id="1_txfu3"]
+[ext_resource type="Script" uid="uid://cf15g4kugf7xh" path="res://ai/tasks/movement/persue_target.gd" id="2_0pvc3"]
+
+[sub_resource type="BlackboardPlan" id="BlackboardPlan_x5wp3"]
+
+[sub_resource type="BTWait" id="BTWait_bd1e4"]
+
+[sub_resource type="BTAction" id="BTAction_0pvc3"]
+script = ExtResource("1_txfu3")
+node_name = &"marker_2"
+
+[sub_resource type="BTAction" id="BTAction_1yeny"]
+script = ExtResource("2_0pvc3")
+
+[sub_resource type="BTSequence" id="BTSequence_txfu3"]
+children = [SubResource("BTWait_bd1e4"), SubResource("BTAction_0pvc3"), SubResource("BTAction_1yeny")]
+
+[resource]
+blackboard_plan = SubResource("BlackboardPlan_x5wp3")
+root_task = SubResource("BTSequence_txfu3")
